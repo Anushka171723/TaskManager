@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg-top: #f7f1e7;
+  --bg-bottom: #e8f0f7;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: #d5dbe3;
+  --text-primary: #16202a;
+  --text-secondary: #5b6674;
+  --accent: #1b8f6d;
+  --accent-hover: #136f54;
+  --danger: #b24539;
+  --danger-hover: #8f352b;
+  --task-border: #e2e7ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Trebuchet MS', sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255, 255, 255, 0.7), transparent 35%),
+    radial-gradient(circle at 88% 80%, rgba(27, 143, 109, 0.12), transparent 30%),
+    linear-gradient(165deg, var(--bg-top), var(--bg-bottom));
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.task-card {
+  width: 100%;
+  max-width: 760px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 45px rgba(35, 44, 59, 0.12);
+  padding: 28px;
+  animation: rise-in 380ms ease-out;
+}
+
+.task-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.task-header p {
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.task-form {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.task-form input {
+  border: 1px solid #cfd6de;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  background: #fff;
+}
+
+.task-form input:focus {
+  outline: 2px solid rgba(27, 143, 109, 0.2);
+  border-color: var(--accent);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.task-form button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.task-form button:hover:enabled {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.task-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.filter-group {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  background: #e9eef4;
+  color: #334155;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.filter-button.is-active {
+  background: #d8f0e7;
+  color: #0f5f48;
+}
+
+.status-message,
+.error-message {
+  margin-top: 16px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.status-message {
+  background: #eef2f6;
+  color: #334155;
+}
+
+.error-message {
+  background: #fde8e5;
+  color: #902e20;
+}
+
+.task-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--task-border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: #fff;
+  animation: fade-in 220ms ease-out;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.task-label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.task-item.is-completed .task-label span {
+  text-decoration: line-through;
+  color: #7a8796;
+}
+
+
+.edit-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.edit-row input {
+  flex: 1;
+  border: 1px solid #cfd6de;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font: inherit;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-button,
+.save-button,
+.cancel-button,
+.delete-button {
+  padding: 8px 11px;
+}
+
+.edit-button {
+  background: #e5edf8;
+  color: #214b83;
+}
+
+.edit-button:hover {
+  background: #d4e2f4;
+}
+
+.save-button {
+  background: #d8f0e7;
+  color: #0f5f48;
+}
+
+.save-button:hover {
+  background: #c5e8da;
+}
+
+.cancel-button {
+  background: #eef2f6;
+  color: #475569;
+}
+
+.cancel-button:hover {
+  background: #e3e9ef;
+}
+
+.delete-button {
+  background: #f9e1dd;
+  color: var(--danger);
+}
+
+.delete-button:hover {
+  background: #f4ccc6;
+  color: var(--danger-hover);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .task-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group {
+    width: 100%;
+  }
+
+  .action-group button {
+    width: 100%;
+  }
+
+  .delete-button {
+    width: 100%;
+  }
+}
